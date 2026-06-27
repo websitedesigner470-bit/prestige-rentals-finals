@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prestige Rentals — Australia's finest luxury car, yacht and aircraft hire. Ferrari, Lamborghini, Rolls-Royce, G Wagon, yachts and helicopters. GST & insurance included.">
+<title>Prestige Rentals — Luxury Car & Yacht Hire Australia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#080808;--dark:#111;--darker:#161616;--mid:#2a2a2a;--grey:#555;--light:#888;--silver:#bbb;--white:#f0f0f0;--rule:rgba(255,255,255,0.09)}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:1rem 4vw;background:rgba(8,8,8,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.3em;text-transform:uppercase;color:var(--white);text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links li a,.nl-btn{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--light);text-decoration:none;padding:.4rem .9rem;background:none;border:none;cursor:pointer;transition:color .2s;font-family:'DM Sans',sans-serif}
+.nl-btn.active,.nav-links li a:hover,.nl-btn:hover{color:var(--white)}
+.nl-btn.active{border-bottom:1px solid var(--white)}
+.nav-cta{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1.1rem;border:1px solid var(--silver);color:var(--white);text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-cta:hover{background:var(--white);color:var(--black)}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;min-height:100vh;animation:fadeUp .3s ease}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 4vw 5.5rem}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;filter:brightness(.3) grayscale(100%);transition:background-image .5s}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.98) 0%,rgba(8,8,8,.05) 75%)}
+.hero-content{position:relative;z-index:1;max-width:820px}
+.eyebrow{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--light);margin-bottom:1.1rem;display:block}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,8vw,6.8rem);font-weight:300;line-height:.98;margin-bottom:1.3rem}
+h1 em{font-style:italic;color:var(--silver)}
+.hero-sub{font-size:.84rem;color:var(--light);max-width:430px;margin-bottom:2.2rem;line-height:1.75}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn-w{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;padding:.8rem 1.8rem;background:var(--white);color:var(--black);text-decoration:none;font-weight:500;display:inline-block;transition:background .2s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-w:hover{background:var(--silver);transform:translateY(-1px)}
+.btn-o{font-size:.67rem;letter-spacing:.18em;text-transform:uppercase;padding:.8rem 1.8rem;border:1px solid rgba(255,255,255,.25);color:var(--white);background:none;display:inline-block;transition:border-color .2s;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none}
+.btn-o:hover{border-color:var(--white);transform:translateY(-1px)}
+
+/* trust */
+.trust{display:flex;flex-wrap:wrap;gap:1.5rem;padding:1.2rem 4vw;background:var(--dark);border-bottom:1px solid var(--rule)}
+.ti{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.ti::before{content:'— ';color:var(--mid)}
+.stats{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.stat{flex:1 1 140px;padding:2rem 1.4rem;text-align:center;border-right:1px solid var(--rule);background:var(--dark)}
+.stat:last-child{border-right:none}
+.sn{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;line-height:1}
+.sl{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:.3rem}
+
+/* ── CATEGORY HUB ── */
+.hub-sec{padding:4.5rem 4vw;background:var(--darker)}
+.sec-lbl{font-size:.57rem;letter-spacing:.35em;text-transform:uppercase;color:var(--grey);margin-bottom:.5rem}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:300;line-height:1.1;margin-bottom:.7rem}
+.sec-intro{font-size:.81rem;color:var(--grey);max-width:480px;margin-bottom:2.2rem;line-height:1.7}
+
+/* category cards on home */
+.cat-hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px}
+.cat-hub-card{position:relative;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:var(--mid)}
+.cat-hub-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.5);transition:filter .45s,transform .5s;display:block}
+.cat-hub-card:hover img{filter:grayscale(60%) brightness(.72);transform:scale(1.06)}
+.cat-hub-card .chi{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.92) 0%,transparent 55%);padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end}
+.chi-count{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);margin-bottom:.25rem}
+.chi-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;line-height:1.1}
+.chi-arrow{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--white);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.cat-hub-card:hover .chi-arrow{opacity:1;transform:translateY(0)}
+
+/* ── CATEGORY PAGE ── */
+.cat-page{padding:6rem 4vw 4rem;background:var(--darker)}
+.cat-page-header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.back-btn{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--light);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s;display:flex;align-items:center;gap:.5rem}
+.back-btn:hover{color:var(--white)}
+.cat-page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300}
+.cat-page-sub{font-size:.72rem;color:var(--grey);letter-spacing:.05em;margin-top:.3rem}
+
+/* state tabs on cat page */
+.state-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin-bottom:0}
+.stab{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1rem;border:none;background:transparent;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.stab.active,.stab:hover{color:var(--white);border-bottom-color:var(--white)}
+
+/* car grid */
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2px;margin-top:1.5rem}
+.cc{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--mid);cursor:pointer}
+.cc img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.6);transition:filter .4s,transform .5s;display:block}
+.cc:hover img{filter:grayscale(55%) brightness(.8);transform:scale(1.05)}
+.ci{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.93) 0%,transparent 52%);padding:1rem;display:flex;flex-direction:column;justify-content:flex-end}
+.ct{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--silver);margin-bottom:.1rem}
+.cn{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;line-height:1.2}
+.cp{font-size:.62rem;color:var(--light);margin-top:.12rem}
+.no-cars{padding:3rem;text-align:center;color:var(--grey);font-size:.82rem;grid-column:1/-1}
+
+/* ── YACHTS PAGE ── */
+.yachts-page{padding:6rem 4vw 4rem;background:var(--black)}
+.yacht-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;margin-top:2rem}
+.yc{position:relative;overflow:hidden;aspect-ratio:4/3}
+.yc img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.52);transition:filter .4s,transform .5s;display:block}
+.yc:hover img{filter:grayscale(60%) brightness(.72);transform:scale(1.04)}
+.yi{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.9) 0%,transparent 52%);padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end}
+.yl{font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin-bottom:.2rem}
+.yn{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300}
+.ev-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:2.5rem}
+.ev{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border:1px solid var(--rule);color:var(--light)}
+
+/* ── G WAGON FEATURED ── */
+.gwagon-page{padding:6rem 4vw 4rem;background:var(--dark)}
+.gw-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:2px;max-width:1100px;margin:2rem auto 0;border:1px solid var(--rule)}
+.gw-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.gw-imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(100%) brightness(.65);display:block;transition:filter .3s}
+.gw-imgs img:hover{filter:grayscale(80%) brightness(.8)}
+.gw-imgs img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.gw-info{padding:2.5rem}
+.gw-info h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.2rem}
+.gw-loc{font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:1.8rem}
+.pt{border-collapse:collapse;width:100%;margin-bottom:1.5rem}
+.pt tr{border-bottom:1px solid var(--rule)}
+.pt td{padding:.75rem 0;font-size:.79rem}
+.pt td:first-child{color:var(--grey)}
+.pt td:last-child{text-align:right;font-family:'Cormorant Garamond',serif;font-size:1rem}
+.pnote{font-size:.6rem;color:var(--grey);line-height:1.65;margin-bottom:1.5rem}
+
+/* ── SERVICES PAGE ── */
+.svc-page{padding:6rem 4vw 4rem;background:var(--darker)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;border:1px solid var(--rule);margin-top:2rem}
+.svc{padding:2rem 1.6rem;transition:background .2s}
+.svc:hover{background:rgba(255,255,255,.03)}
+.svn{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(255,255,255,.07);line-height:1;margin-bottom:.9rem}
+.svt{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:.5rem}
+.svd{font-size:.76rem;line-height:1.78;color:var(--grey)}
+
+/* ── CONTACT PAGE ── */
+.contact-page{padding:6rem 4vw 4rem;background:var(--darker);text-align:center}
+.cinner{max-width:580px;margin:0 auto}
+.cline{width:36px;height:1px;background:var(--grey);margin:0 auto 2rem}
+.cph{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;color:var(--white);text-decoration:none;display:block;margin-bottom:.4rem;transition:color .2s}
+.cph:hover{color:var(--silver)}
+.cem{font-size:.8rem;color:var(--grey);text-decoration:none;display:block;margin-bottom:2.5rem}
+.cem:hover{color:var(--white)}
+.socials{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.soc{width:38px;height:38px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;color:var(--grey);text-decoration:none;font-size:.65rem;transition:all .2s}
+.soc:hover{border-color:var(--white);color:var(--white)}
+
+/* loc grid */
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2rem;text-align:left;margin-top:3rem}
+.lgroup h4{font-size:.57rem;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--rule)}
+.lgroup ul{list-style:none}
+.lgroup li{font-size:.72rem;color:var(--grey);padding:.18rem 0}
+
+footer{padding:1.4rem 4vw;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;font-size:.6rem;color:var(--grey);background:var(--black)}
+footer a{color:inherit;text-decoration:none}
+footer a:hover{color:var(--white)}
+
+/* transitions */
+.page{animation:pageIn .3s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  .nav-links{display:none;position:fixed;top:61px;left:0;right:0;background:rgba(8,8,8,.99);flex-direction:column;padding:1.2rem 4vw 2rem;border-bottom:1px solid var(--rule);z-index:299}
+  .nav-links.open{display:flex}
+  .nav-links li{border-bottom:1px solid var(--rule)}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links .nl-btn{padding:.8rem 0;font-size:.75rem;width:100%;text-align:left}
+  .hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
+  .hamburger span{width:22px;height:1px;background:var(--white);display:block;transition:all .25s}
+  .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px)}
+  .hamburger.open span:nth-child(2){opacity:0;transform:translateX(-8px)}
+  .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px)}
+}
+@media(min-width:901px){.hamburger{display:none}}
+@media(max-width:768px){.gw-inner{grid-template-columns:1fr}.stat{border-right:none;border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div onclick="showPage('home')" style="cursor:pointer;line-height:1">
+    <div class="nav-logo">Prestige Rentals</div>
+    <div style="font-size:.44rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.18rem">Luxury Without Limits</div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><button class="nl-btn" onclick="showPage('home')">Home</button></li>
+    <li><button class="nl-btn" onclick="showPage('supercars')">Supercars</button></li>
+    <li><button class="nl-btn" onclick="showPage('suv')">SUVs</button></li>
+    <li><button class="nl-btn" onclick="showPage('sports')">Sports</button></li>
+    <li><button class="nl-btn" onclick="showPage('luxury')">Luxury</button></li>
+    <li><button class="nl-btn" onclick="showPage('convertible')">Convertibles</button></li>
+    <li><button class="nl-btn" onclick="showPage('yachts')">Yachts</button></li>
+    <li><button class="nl-btn" onclick="showPage('motorbikes')">Bikes</button></li>
+    <li><button class="nl-btn" onclick="showPage('aircraft')">Aircraft</button></li>
+    <li><button class="nl-btn" onclick="showPage('gwagon')">G Wagon</button></li>
+    <li><button class="nl-btn" onclick="showPage('services')">Services</button></li>
+    <li><button class="nl-btn" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.8rem">
+    <a class="nav-cta" href="tel:0414000111">0414 000 111</a>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- WhatsApp floating button -->
+<a href="https://api.whatsapp.com/send/?phone=610414000111" target="_blank" style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:400;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s;text-decoration:none" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.552 4.103 1.512 5.829L.057 23.03a.75.75 0 0 0 .92.92l5.255-1.443A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.74 9.74 0 0 1-4.96-1.355l-.356-.212-3.685 1.013 1.034-3.574-.232-.368A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<!-- ══════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Australia's Finest Luxury Hire — Since 2016</span>
+      <h1>Drive the <em>Extraordinary</em></h1>
+      <p class="hero-sub">Self-drive supercars, luxury SUVs, yachts and aircraft across Australia and beyond. GST and insurance always included.</p>
+      <div class="btn-row">
+        <button class="btn-w" onclick="showPage('supercars')">Browse the Fleet</button>
+        <button class="btn-o" onclick="showPage('contact')">Make an Enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div class="ti">GST & Insurance Included</div>
+    <div class="ti">Guaranteed Lowest Rates</div>
+    <div class="ti">Delivery Available Nationwide</div>
+    <div class="ti">50+ Pickup Locations</div>
+    <div class="ti">Cars · Yachts · Aircraft · Motorbikes</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="sn">8+</div><div class="sl">States & Territories</div></div>
+    <div class="stat"><div class="sn">50+</div><div class="sl">Pickup Locations</div></div>
+    <div class="stat"><div class="sn">11</div><div class="sl">Years Operating</div></div>
+    <div class="stat"><div class="sn">5★</div><div class="sl">Rated Nationwide</div></div>
+  </div>
+
+  <!-- Category Hub -->
+  <section class="hub-sec">
+    <div class="sec-lbl">The Collection</div>
+    <h2>Browse by Category</h2>
+    <p class="sec-intro">Select a category to see all available vehicles by state. Every car is fully insured and GST-inclusive.</p>
+
+    <div class="cat-hub-grid">
+      <div class="cat-hub-card" onclick="showPage('supercars')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2023/09/Lamborghini-Aventador-Car-Hire-Port-Melbourne-01.jpg" alt="Supercars" loading="lazy">
+        <div class="chi"><div class="chi-count">Ferrari · Lamborghini · McLaren · Audi R8</div><div class="chi-name">Supercars</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('suv')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg" alt="SUVs" loading="lazy">
+        <div class="chi"><div class="chi-count">G Wagon · Range Rover · Lamborghini Urus</div><div class="chi-name">SUVs</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('sports')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg" alt="Sports" loading="lazy">
+        <div class="chi"><div class="chi-count">Porsche · BMW M · Mercedes AMG · Corvette</div><div class="chi-name">Sports Cars</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('luxury')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg" alt="Luxury" loading="lazy">
+        <div class="chi"><div class="chi-count">Rolls-Royce · Bentley · Maserati · Hummer</div><div class="chi-name">Luxury</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('convertible')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2019/10/bez_lambo_spyder1-V1.jpg" alt="Convertibles" loading="lazy">
+        <div class="chi"><div class="chi-count">Lamborghini Spyder · Ferrari · Ford Mustang</div><div class="chi-name">Convertibles</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('yachts')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2025/04/Queen-Royal-01.jpg" alt="Yachts" loading="lazy">
+        <div class="chi"><div class="chi-count">VIC · NSW · QLD · WA</div><div class="chi-name">Yacht Hire</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('gwagon')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2024/07/Mercedes-G63-SUV-Car-Hire-Docklands-01.jpg" alt="G Wagon" loading="lazy">
+        <div class="chi"><div class="chi-count">Featured Listing · Plenty, VIC</div><div class="chi-name">G Wagon G63</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('motorbikes')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2021/08/Harley-Davidson-Breakout-Motorbike-Hire-Melbourne-01.jpg" alt="Motorbikes" loading="lazy">
+        <div class="chi"><div class="chi-count">Harley Davidson · Indian Scout Bobber</div><div class="chi-name">Motorbikes</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('aircraft')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/05/Robinson-R44-Helicopter-Hire-Melbourne-01.jpg" alt="Aircraft" loading="lazy">
+        <div class="chi"><div class="chi-count">Bell Longranger · Robinson R44 · Melbourne</div><div class="chi-name">Aircraft & Helicopter</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+      <div class="cat-hub-card" onclick="showPage('coupe')">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2026/05/BMW-M4-Car-Hire-Melbourne-03.jpg" alt="Coupes" loading="lazy">
+        <div class="chi"><div class="chi-count">BMW M4 · BMW i8 · Mercedes Van</div><div class="chi-name">Coupes & Vans</div></div>
+        <div class="chi-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <span>© Prestige Rentals 2016–2026</span>
+    <span><a href="https://prestige-rentals.com.au/faq/">FAQ</a> · <a href="https://prestige-rentals.com.au/wp-content/uploads/2021/11/Rental-Terms.pdf">Rental Terms</a> · <a href="https://prestige-rentals.com.au/privacy-policy/">Privacy Policy</a></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SUPERCARS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-supercars">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/08/McLaren-600LT-Car-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>Supercars</em></h1>
+      <p class="hero-sub">Ferrari, Lamborghini, McLaren, Audi R8. The absolute pinnacle of performance, available to drive today.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">Supercars</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="sc-tabs"></div>
+    <div class="cars-grid" id="sc-grid"></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SUV PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-suv">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>SUVs</em></h1>
+      <p class="hero-sub">G Wagons, Range Rovers, Lamborghini Urus and more. Commanding presence meets uncompromising luxury.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">SUVs</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="suv-tabs"></div>
+    <div class="cars-grid" id="suv-grid"></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SPORTS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-sports">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>Sports Cars</em></h1>
+      <p class="hero-sub">Porsche 911, BMW M3, Mercedes AMG, Corvette Stingray. Pure driving pleasure across Australia.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">Sports Cars</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="sp-tabs"></div>
+    <div class="cars-grid" id="sp-grid"></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     LUXURY PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-luxury">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>Luxury</em></h1>
+      <p class="hero-sub">Rolls-Royce, Bentley, Maserati, Hummer Limousine. The art of arrival, perfected.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">Luxury Cars</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="lx-tabs"></div>
+    <div class="cars-grid" id="lx-grid"></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONVERTIBLE PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-convertible">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2019/10/bez_lambo_spyder1-V1.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>Convertibles</em></h1>
+      <p class="hero-sub">Lamborghini Spyder, Ferrari Portofino, Ford Mustang. Open sky, open road.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">Convertibles</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="cv-tabs"></div>
+    <div class="cars-grid" id="cv-grid"></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     YACHTS PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-yachts">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2025/04/Queen-Royal-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">On the Water</span>
+      <h1><em>Yacht Hire</em></h1>
+      <p class="hero-sub">Private charters across VIC, NSW, QLD and WA. Bucks, hens, birthdays, corporate events and more.</p>
+    </div>
+  </div>
+  <section class="yachts-page">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:1.5rem">← Back to Categories</button>
+    <div class="sec-lbl">On the Water</div>
+    <h2>Luxury Yacht Hire</h2>
+    <p class="sec-intro">Private boat hire for every occasion. Fully crewed, catered and ready.</p>
+    <div class="yacht-grid">
+      <div class="yc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2025/04/Queen-Royal-01.jpg" alt="Queen Royal"><div class="yi"><div class="yl">Victoria — Melbourne</div><div class="yn">Queen Royal</div></div></div>
+      <div class="yc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2022/01/Oscar-2-Yacht-Hire-Sydney-01.png" alt="Oscar 2"><div class="yi"><div class="yl">New South Wales — Sydney</div><div class="yn">Oscar 2</div></div></div>
+      <div class="yc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2021/11/The-Cove-01.jpeg" alt="The Cove"><div class="yi"><div class="yl">Queensland — Brisbane & Gold Coast</div><div class="yn">The Cove</div></div></div>
+      <div class="yc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2021/12/Yacht-Paradise-01.jpg" alt="Yacht Paradise"><div class="yi"><div class="yl">Western Australia — Perth</div><div class="yn">Yacht Paradise</div></div></div>
+    </div>
+    <div class="ev-tags">
+      <span class="ev">Bucks Party</span><span class="ev">Hens Night</span><span class="ev">Birthday Charter</span>
+      <span class="ev">Corporate Event</span><span class="ev">Engagement Party</span><span class="ev">River Cruise</span>
+    </div>
+    <div style="margin-top:2.5rem"><a href="tel:0414000111" class="btn-w">Call to Book — 0414 000 111</a></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     G WAGON PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-gwagon">
+  <div class="hero" style="min-height:55vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-05.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Featured Listing · Plenty, VIC</span>
+      <h1>Mercedes <em>G Wagon</em></h1>
+      <p class="hero-sub">The G63 AMG. One of our most sought-after hires. Available now in Plenty, Victoria.</p>
+    </div>
+  </div>
+  <section class="gwagon-page">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:1.5rem">← Back to Categories</button>
+    <div class="gw-inner">
+      <div class="gw-imgs">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-01.jpg" alt="G Wagon">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg" alt="G Wagon">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-03.jpg" alt="G Wagon">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-04.jpg" alt="G Wagon">
+        <img src="https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-05.jpg" alt="G Wagon">
+      </div>
+      <div class="gw-info">
+        <h3>Mercedes G Wagon G63</h3>
+        <p class="gw-loc">Plenty, Victoria &nbsp;·&nbsp; SUV</p>
+        <table class="pt">
+          <tr><td>1 Day</td><td>$1,800 / day</td></tr>
+          <tr><td>2–3 Days</td><td>$1,600 / day</td></tr>
+          <tr><td>4–6 Days</td><td>$1,500 / day</td></tr>
+          <tr><td>7+ Days</td><td>$1,400 / day</td></tr>
+          <tr><td>Security Deposit</td><td>$5,000</td></tr>
+          <tr><td>Km Allowance</td><td>150 km / day</td></tr>
+          <tr><td>Excess Km</td><td>$10 / km</td></tr>
+          <tr><td>Min. Age</td><td>30 years</td></tr>
+          <tr><td>Delivery</td><td>From $150 each way</td></tr>
+        </table>
+        <p class="pnote">Prices include GST & insurance. Full payment required to secure booking. Deposit refunded 5–7 business days after return. Cancellations non-refundable.</p>
+        <a href="tel:0414000111" class="btn-w">Call to Book — 0414 000 111</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="hero" style="min-height:40vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2021/12/Yacht-Paradise-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">What We Offer</span>
+      <h1>Our <em>Services</em></h1>
+    </div>
+  </div>
+  <section class="svc-page">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:1.5rem">← Back to Categories</button>
+    <h2>Everything We Offer</h2>
+    <p class="sec-intro">Cars, yachts, aircraft and more — every kind of luxury experience across Australia.</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="svn">01</div><div class="svt">Self-Drive Car Rental</div><p class="svd">Ferrari, Lamborghini, McLaren, Rolls-Royce, Bentley, Porsche, Mercedes, BMW, Range Rover. Fully insured, GST-inclusive, guaranteed lowest rates.</p></div>
+      <div class="svc"><div class="svn">02</div><div class="svt">Yacht Charter</div><p class="svd">Private boat hire for bucks, hens, birthdays, corporate events and river cruises. Available across VIC, NSW, QLD and WA.</p></div>
+      <div class="svc"><div class="svn">03</div><div class="svt">Aircraft Hire</div><p class="svd">Helicopter experiences in Melbourne — Bell Longranger and Robinson R44. The sky deserves a prestige vehicle too.</p></div>
+      <div class="svc"><div class="svn">04</div><div class="svt">Chauffeur Service</div><p class="svd">VIP personalised chauffeur service with your choice of prestige vehicle. No licence required — we drive you.</p></div>
+      <div class="svc"><div class="svn">05</div><div class="svt">Wedding Car Hire</div><p class="svd">Arrive in a prestige vehicle on the most important day. Available nationwide for weddings and formals.</p></div>
+      <div class="svc"><div class="svn">06</div><div class="svt">Drive Days</div><p class="svd">Winery Drive Days and the Sunset Run QLD. Curated experiences purpose-built for enthusiasts.</p></div>
+      <div class="svc"><div class="svn">07</div><div class="svt">Gift Cards</div><p class="svd">Give the gift of an unforgettable drive or charter. Emailed instantly — perfect for any occasion.</p></div>
+      <div class="svc"><div class="svn">08</div><div class="svt">Long-Term Discounts</div><p class="svd">Save 30% weekly. Save 40% monthly. Call us to negotiate longer-term rates.</p></div>
+      <div class="svc"><div class="svn">09</div><div class="svt">Motorbike Hire</div><p class="svd">Harley Davidson Breakout, Harley Davidson Vrod, Indian Scout Bobber. Available across QLD and NSW.</p></div>
+      <div class="svc"><div class="svn">10</div><div class="svt">Accommodation</div><p class="svd">Marina Home Docklands, Melbourne. A premium waterfront experience to complement your luxury hire.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     MOTORBIKES PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-motorbikes">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2021/06/Indian-Scout-Bobber-Motorbike-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Two Wheels</span>
+      <h1><em>Motorbike</em> Hire</h1>
+      <p class="hero-sub">Harley Davidson, Indian Scout Bobber. Available across VIC, NSW, QLD, SA and WA.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:1.5rem">← Back to Categories</button>
+    <h2>Motorbike Hire</h2>
+    <p class="sec-intro">Self-drive motorbike hire Australia wide. GST and insurance included. Full licence required.</p>
+    <div class="cars-grid" style="margin-top:1.5rem">
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2021/08/Harley-Davidson-Breakout-Motorbike-Hire-Melbourne-01.jpg" alt="Harley Davidson Breakout" loading="lazy"><div class="ci"><div class="ct">Motorbike · VIC / NSW / QLD</div><div class="cn">Harley Davidson Breakout</div><div class="cp">From $400/day</div></div></div>
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2021/06/Indian-Scout-Bobber-Motorbike-Hire-Melbourne-01.jpg" alt="Indian Scout Bobber" loading="lazy"><div class="ci"><div class="ct">Motorbike · VIC / QLD</div><div class="cn">Indian Scout Bobber</div><div class="cp">From $400/day</div></div></div>
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2019/09/Harley-Davidson-V-Rod-Hire-Melbourne-01.jpg" alt="Harley Davidson V-Rod" loading="lazy"><div class="ci"><div class="ct">Motorbike · VIC / QLD</div><div class="cn">Harley Davidson V-Rod</div><div class="cp">From $400/day</div></div></div>
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2022/06/Harley-Davidson-Fatboy-Motorbike-Hire-Melbourne-01.jpg" alt="Harley Davidson Fat Boy" loading="lazy"><div class="ci"><div class="ct">Motorbike · VIC</div><div class="cn">Harley Davidson Fat Boy</div><div class="cp">From $400/day</div></div></div>
+    </div>
+    <div style="margin-top:2.5rem;padding:2rem;border:1px solid var(--rule);max-width:600px">
+      <div class="sec-lbl">Rental Conditions</div>
+      <table class="pt" style="margin-top:1rem">
+        <tr><td>Licence</td><td>Full motorcycle licence required</td></tr>
+        <tr><td>Min. Age</td><td>25 years</td></tr>
+        <tr><td>Insurance</td><td>Included in price</td></tr>
+        <tr><td>GST</td><td>Included</td></tr>
+        <tr><td>Delivery</td><td>From $150 each way</td></tr>
+        <tr><td>Cancellations</td><td>Non-refundable</td></tr>
+      </table>
+      <br><a href="tel:0414000111" class="btn-w">Call to Book — 0414 000 111</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     AIRCRAFT PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-aircraft">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/05/Robinson-R44-Helicopter-Hire-Melbourne-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Above the City</span>
+      <h1><em>Aircraft</em> & Helicopter Hire</h1>
+      <p class="hero-sub">Bell Longranger and Robinson R44 helicopter experiences in Melbourne. Corporate charters, scenic flights, wedding packages and lessons.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:1.5rem">← Back to Categories</button>
+    <h2>Helicopter & Aircraft Hire</h2>
+    <p class="sec-intro">Experience Melbourne from above. Available for corporate charters, scenic joy flights, weddings and private hire.</p>
+    <div class="cars-grid" style="margin-top:1.5rem">
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2022/05/Robinson-R44-Helicopter-Hire-Melbourne-01.jpg" alt="Robinson R44" loading="lazy"><div class="ci"><div class="ct">Helicopter · Melbourne</div><div class="cn">Robinson R44</div><div class="cp">Contact for pricing</div></div></div>
+      <div class="cc"><img src="https://prestige-rentals.com.au/wp-content/uploads/2021/10/Bell-Longranger-Helicopter-Hire-Melbourne-01.jpg" alt="Bell Longranger" loading="lazy" onerror="this.src='https://prestige-rentals.com.au/wp-content/uploads/2022/05/Robinson-R44-Helicopter-Hire-Melbourne-01.jpg'"><div class="ci"><div class="ct">Helicopter · Melbourne</div><div class="cn">Bell Longranger</div><div class="cp">Contact for pricing</div></div></div>
+    </div>
+    <div style="margin-top:2.5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;border:1px solid var(--rule)">
+      <div class="svc"><div class="svn">01</div><div class="svt">Scenic Joy Flights</div><p class="svd">Take in Melbourne's stunning skyline and coastline from above. Custom routes available.</p></div>
+      <div class="svc"><div class="svn">02</div><div class="svt">Corporate Charters</div><p class="svd">Executive point-to-point helicopter transfers across Victoria and beyond.</p></div>
+      <div class="svc"><div class="svn">03</div><div class="svt">Wedding Packages</div><p class="svd">Arrive or depart your wedding in a helicopter. Bespoke romantic packages available.</p></div>
+      <div class="svc"><div class="svn">04</div><div class="svt">Helicopter Lessons</div><p class="svd">Learn to fly with our experienced instructors. A bucket list experience like no other.</p></div>
+    </div>
+    <div style="margin-top:2rem"><a href="tel:0414000111" class="btn-w">Call to Book — 0414 000 111</a></div>
+  </section>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     COUPE / OTHER PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-coupe">
+  <div class="hero" style="min-height:50vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2026/05/BMW-M4-Car-Hire-Melbourne-03.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">The Collection</span>
+      <h1><em>Coupes & Vans</em></h1>
+      <p class="hero-sub">BMW M4, BMW i8, Mercedes V250 and more. Style without compromise.</p>
+    </div>
+  </div>
+  <section class="cat-page">
+    <div class="cat-page-header">
+      <div>
+        <button class="back-btn" onclick="showPage('home')">← Back to Categories</button>
+        <div class="cat-page-title">Coupes & Vans</div>
+        <div class="cat-page-sub">Select your state to see available vehicles</div>
+      </div>
+    </div>
+    <div class="state-tabs" id="co-tabs"></div>
+    <div class="cars-grid" id="co-grid"></div>
+  </section>
+
+</div>
+
+
+<script>
+const BASE='https://prestige-rentals.com.au/wp-content/uploads/';
+
+// ── ALL CARS DATA ──
+const allCars={
+  vic:[
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'$3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Rolls-Royce Ghost White',t:'Luxury',p:'$3,000/day',i:'2024/07/Rolls-Royce-Ghost-White-Car-Hire-Port-Melbourne-01.jpg'},
+    {n:'McLaren 600LT',t:'Supercar',p:'$3,000/day',i:'2022/08/McLaren-600LT-Car-Hire-Melbourne-01.jpg'},
+    {n:'Lamborghini Aventador',t:'Supercar',p:'$3,000/day',i:'2023/09/Lamborghini-Aventador-Car-Hire-Port-Melbourne-01.jpg'},
+    {n:'Mercedes AMG G63 Brabus',t:'SUV',p:'$3,000/day',i:'2025/12/Mercedes-AMG-G63-Brabus-Chauffeur-Melbourne-01.jpeg'},
+    {n:'Ferrari 488 Spyder',t:'Supercar',p:'$2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'McLaren 720S',t:'Supercar',p:'$2,600/day',i:'2022/08/McLaren-720-Car-Hire-Melbourne-06.jpg'},
+    {n:'Lamborghini Huracán',t:'Supercar',p:'$2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Lamborghini Urus',t:'SUV',p:'$2,600/day',i:'2022/12/Lamborghini-Urus-SUV-Hire-Docklands-01.jpg'},
+    {n:'Ferrari GTC4 Lusso',t:'Supercar',p:'$2,600/day',i:'2023/09/Ferrari-Lucso-Car-Hire-Melbourne-01.jpg'},
+    {n:'Porsche GT4 RS',t:'Sports',p:'$2,600/day',i:'2024/06/Porsche-GT4RS-Car-Hire-Windsor-01.jpg'},
+    {n:'McLaren 570GT',t:'Supercar',p:'$2,600/day',i:'2026/03/McLaren-570GT-White-Supercar-Hire-Docklands-01.jpg'},
+    {n:'Ferrari 458',t:'Supercar',p:'$2,600/day',i:'2026/01/Ferrari-458-Sports-Car-Hire-Avondale-01.jpg'},
+    {n:'Lamborghini Huracán Spyder',t:'Convertible',p:'$2,500/day',i:'2019/10/bez_lambo_spyder1-V1.jpg'},
+    {n:'Corvette Stingray',t:'Sports',p:'$2,200/day',i:'2022/09/Corvette-Stingray-Grey-Car-Hire-Melbourne-01.jpg'},
+    {n:'Porsche 911 Carrera',t:'Sports',p:'$2,200/day',i:'2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes G Wagon G63',t:'SUV',p:'$1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg'},
+    {n:'Porsche 911 Turbo',t:'Sports',p:'$1,800/day',i:'2022/09/Porsche-911-Turbo-Car-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes AMG G63',t:'SUV',p:'$1,800/day',i:'2024/07/Mercedes-G63-SUV-Car-Hire-Docklands-01.jpg'},
+    {n:'Audi R8 V10',t:'Supercar',p:'$1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+    {n:'Ferrari California',t:'Convertible',p:'$1,600/day',i:'2019/10/4-V1.jpg'},
+    {n:'Bentley Continental GT',t:'Luxury',p:'$1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Audi R8 White',t:'Supercar',p:'$1,600/day',i:'2021/06/Audi-R8-White-South-Melbourne-01.jpg'},
+    {n:'Mercedes AMG GTS',t:'Sports',p:'$1,600/day',i:'2021/06/Mercedes-GTS-Website-4.jpg'},
+    {n:'Audi R8 Black',t:'Supercar',p:'$1,600/day',i:'2022/09/Audi-R8-Black-Car-Hire-Melbourne-01.jpg'},
+    {n:'Maserati GranTurismo Black',t:'Sports',p:'$1,600/day',i:'2021/12/Maserati-GranTurismo-Black-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes AMG GT',t:'Sports',p:'$1,600/day',i:'2025/03/Mercedes-Benz-AMG-GT-Car-Hire-Essendon-01.jpg'},
+    {n:'Corvette Stingray Watsonia',t:'Sports',p:'$1,300/day',i:'2024/11/Sports-Car-Hire-Corvette-Stingray-Watsonia-01.jpg'},
+    {n:'Dodge Challenger',t:'Sports',p:'$1,200/day',i:'2019/09/dodge-challenger-car-hire-melbourne-01.jpg'},
+    {n:'Mercedes GLE 63S',t:'SUV',p:'$1,200/day',i:'2026/04/Mercedes-AMG-GLE63S-Car-Hire-Docklands-01.jpg'},
+    {n:'Mercedes G63 Wagon',t:'SUV',p:'$1,200/day',i:'2023/01/Mercedes-G63-Wagon-Car-Hire-01.jpg'},
+    {n:'Porsche Cayman',t:'Sports',p:'$1,000/day',i:'2022/09/Porsche-Cayman-Grey-Car-Hire-Melbourne-01.jpg'},
+    {n:'Range Rover Sport SVR',t:'SUV',p:'$1,000/day',i:'2026/05/Range-Rover-Sport-SVR-SUV-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes Sprinter',t:'Van',p:'$1,000/day',i:'2025/02/Mercedes-Benz-Sprinter-SUV-Car-Hire-Melbourne-01.jpg'},
+    {n:'Maserati GranTurismo',t:'Sports',p:'$1,000/day',i:'2021/11/Maserati-GranTurismo-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes E63 AMG',t:'Luxury',p:'$1,000/day',i:'2023/09/Mercedes-E63-AMG-Port-Melbourne-Car-Hire-01.jpg'},
+    {n:'Porsche Cayenne',t:'SUV',p:'$1,000/day',i:'2023/04/Porsche-Cayenne-Car-Hire-Port-Melbourne-06.jpg'},
+    {n:'Mercedes S450',t:'Luxury',p:'$1,000/day',i:'2025/06/Mercedes-S450-Car-Hire-Geelong-01.jpeg'},
+    {n:'Ferrari SF90',t:'Supercar',p:'$1,000/hr',i:'2026/05/Ferrari-SF90-Supercar-Hire-Docklands-01.jpg'},
+    {n:'Hummer Limousine Black',t:'Luxury',p:'$900/day',i:'2024/05/Hummer-Limousine-Black-Car-Hire-Dandenong-01.jpg'},
+    {n:'Hummer Limousine Pink',t:'Luxury',p:'$900/day',i:'2024/05/Hummer-Limousine-Pink-Car-Hire-Dandenong-01.jpg'},
+    {n:'Mercedes GLE63',t:'SUV',p:'$800/day',i:'2021/11/Mercedes-GLE63-Hire-Melbourne-01.jpg'},
+    {n:'BMW X7',t:'SUV',p:'$800/day',i:'2022/03/Website-3.jpg'},
+    {n:'BMW M3',t:'Sports',p:'$800/day',i:'2022/03/BMW-M3-Sportscar-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes C63 Convertible',t:'Convertible',p:'$800/day',i:'2023/09/Mercedes-C63-Car-Hire-Lalor-01.jpg'},
+    {n:'Mercedes C63',t:'Sports',p:'$800/day',i:'2023/09/Mercedes-C631Car-Hire-Avondale-01.jpg'},
+    {n:'Range Rover Sport V6',t:'SUV',p:'$800/day',i:'2024/05/Range-Rover-V6-Car-Hire-Moone-Ponds-01.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'$800/day',i:'2024/12/Range-Rover-Sport-SUV-Hire-Berwick-02.jpg'},
+    {n:'Ford Mustang Convertible',t:'Convertible',p:'$800/day',i:'2026/05/Ford-Mustang-Convertible-Car-Hire-Toorak-02.jpg'},
+    {n:'Range Rover Sport V8',t:'SUV',p:'$700/day',i:'2019/10/range-rover-sport-hire-melbourne-01.jpg'},
+    {n:'Mercedes GLS500',t:'SUV',p:'$700/day',i:'2022/01/Mercedes-GLS500-Hire-Melbourne-01.jpg'},
+    {n:'BMW M3 Lalor',t:'Sports',p:'$700/day',i:'2022/12/BMW-M3-Car-Hire-Lalor-01.jpg'},
+    {n:'Mercedes C63S AMG',t:'Sports',p:'$700/day',i:'2022/04/Mercedes-C63S-AMG-White-Car-Hire-Melbourne-01.jpg'},
+    {n:'Range Rover Sport 7-Seat',t:'SUV',p:'$700/day',i:'2022/07/Long-Range-Rover-Sport-Hire-Melbourne-02.jpg'},
+    {n:'Mercedes CLA45',t:'Sports',p:'$700/day',i:'2023/09/Mercedes-CLA45-Car-Hire-Craigeburn-01.jpg'},
+    {n:'BMW X5',t:'SUV',p:'$700/day',i:'2019/09/BMW-X5-SUV-Car-Hire-Dingley-Village-01.jpg'},
+    {n:'Ford Mustang V8 Convertible',t:'Convertible',p:'$700/day',i:'2024/08/Ford-Mustang-V8-Convertible-Car-Hire-Docklands-01.jpg'},
+    {n:'Mercedes GLE300D',t:'SUV',p:'$700/day',i:'2024/09/Mercedes-GLS300D-Car-Hire-Melton-01.jpg'},
+    {n:'Mercedes GLE350D',t:'SUV',p:'$700/day',i:'2025/02/Mercedes-Benz-SUC-Car-Hire-Narre-Warren-01.jpg'},
+    {n:'Mercedes GLE 63S',t:'SUV',p:'$600/day',i:'2019/07/Mercedes-Benz-GLE-63S-AMG-01.jpg'},
+    {n:'Ford Mustang Convertible',t:'Convertible',p:'$600/day',i:'2021/05/Ford-Mustng-Convertible-Website-1.jpg'},
+    {n:'Mercedes CLA45 AMG',t:'Sports',p:'$600/day',i:'2019/08/Mercedes-CLA45-Sportscar-Hire-Melbourne-01.jpg'},
+    {n:'Chevrolet Camaro SS',t:'Sports',p:'$600/day',i:'2019/09/Chevrolet-Camaro-SS-2019-White-1.jpg'},
+    {n:'Ford Mustang GT Red',t:'Sports',p:'$600/day',i:'2021/06/Ford-Mustang-GT-Red-South-Melbourne-01.jpg'},
+    {n:'Maserati Ghibli',t:'Luxury',p:'$600/day',i:'2023/09/Maserati-Ghibli-Car-Hire-Docklands-01.jpg'},
+    {n:'Ford Raptor',t:'SUV',p:'$600/day',i:'2024/06/Ford-Raptor-Car-Hire-Melbourne-01.jpg'},
+    {n:'BMW M4',t:'Coupe',p:'$500/day',i:'2026/05/BMW-M4-Car-Hire-Melbourne-03.jpg'},
+    {n:'Jaguar F-Pace',t:'SUV',p:'$500/day',i:'2019/10/V2-1.jpg'},
+    {n:'Porsche Boxster',t:'Convertible',p:'$500/day',i:'2019/10/Porsche-Boxter-1.jpg'},
+    {n:'Mercedes V250',t:'Van',p:'$700/day',i:'2026/05/Mercedes-Benz-V250-SUV-Hire-Docklands-01.jpg'},
+  ],
+  nsw:[
+    {n:'Ferrari 488 Silver',t:'Supercar',p:'$3,000/day',i:'2021/08/Ferrari-488-Silver-Mascot-01.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'$3,000/day',i:'2025/04/Rolls-Royce-Ghost-Car-Hire-Sydney-01.jpg'},
+    {n:'Ferrari Portofino',t:'Convertible',p:'$2,600/day',i:'2019/09/Ferrari-Portofino-2019-1.jpg'},
+    {n:'McLaren 570S Coupe',t:'Supercar',p:'$2,600/day',i:'2019/10/Mclaren-570s-Coupe-2017-brown-1-N.jpg'},
+    {n:'Ferrari 488 GTB',t:'Supercar',p:'$2,600/day',i:'2019/10/Ferrari-488-GTB-2017-red-2-N.jpg'},
+    {n:'Ferrari 458 Italia',t:'Supercar',p:'$2,600/day',i:'2019/10/Ferrari-458-Italia-2013-Red-1-N.jpg'},
+    {n:'Lamborghini Huracán',t:'Supercar',p:'$2,600/day',i:'2023/05/Lamborghini-Huracan-Marsden-Park-Supercar-Hire-01.jpg'},
+    {n:'McLaren 720S',t:'Supercar',p:'$2,600/day',i:'2024/07/McLaren-720S-Car-Hire-Bankstown-01.jpg'},
+    {n:'McLaren 570GT Blue',t:'Supercar',p:'$2,600/day',i:'2019/09/MacLaren-570GT-2018-blue-1.jpg'},
+    {n:'Ferrari 458 White',t:'Supercar',p:'$2,600/day',i:'2019/10/Ferrari-458-white-2015-1-1-N.jpg'},
+    {n:'Lamborghini Urus',t:'SUV',p:'$2,600/day',i:'2024/02/Lamborghini-Urus-Docklands-West-Pymble-01.jpg'},
+    {n:'Lamborghini Huracán Spyder',t:'Convertible',p:'$2,500/day',i:'2021/05/Lamborghini-Huracan-Website-1-1.jpg'},
+    {n:'McLaren 570S',t:'Supercar',p:'$2,500/day',i:'2024/05/McLaren-570s-Car-Hire-West-Pymble-01.jpg'},
+    {n:'Audi R8 Coupe',t:'Supercar',p:'$2,000/day',i:'2019/10/Audi-R8-Coupe-RWS-2018-1-N.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'$2,000/day',i:'2021/11/Audi-R8-Hire-Sydney-02.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'$1,800/day',i:'2022/12/Bentley-Continental-Car-Hire-Sydney-01.jpg'},
+    {n:'Mercedes G63',t:'SUV',p:'$1,800/day',i:'2022/08/Mercedes-G63-SUV-Car-Hire-Sydney-01.jpg'},
+    {n:'Bentley Flying Spur Black',t:'Luxury',p:'$1,800/day',i:'2022/04/Bentley-Flying-Spur-Black-Car-Hire-Sydney-01.jpg'},
+    {n:'Corvette Stingray Black',t:'Sports',p:'$1,800/day',i:'2022/04/Corvette-Stingray-Black-Car-Hire-Sydney-01.jpg'},
+    {n:'Ferrari FF White',t:'Supercar',p:'$1,800/day',i:'2022/11/Ferrari-FF-White-Car-Hire-Plumpton-01.jpg'},
+    {n:'Maserati GranTurismo',t:'Sports',p:'$1,800/day',i:'2022/11/Maserati-Granturismo-Car-Hire-Linfield-01.jpg'},
+    {n:'Mercedes G63 Marsden Park',t:'SUV',p:'$1,800/day',i:'2023/05/Mercedes-G63-SUV-Car-Hire-Marsden-Park-01.jpg'},
+    {n:'Bentley Bentayga',t:'SUV',p:'$1,800/day',i:'2024/01/Bentley-Bentayga-Car-Hire-Bankstown-01.jpg'},
+    {n:'BMW i8',t:'Coupe',p:'$1,800/day',i:'2024/06/BMW-i8-Car-Hire-Quakers-Hill-01.jpg'},
+    {n:'Porsche 911 Carrera',t:'Sports',p:'$1,800/day',i:'2024/08/Porsche-911-Carrera-Car-Hire-West-Pymble-01.jpg'},
+    {n:'Audi RS6',t:'Luxury',p:'$1,600/day',i:'2025/12/Audi-RS6-Luxury-Car-Hire-Parramatta-02.jpg'},
+    {n:'Range Rover Sport Autobiography',t:'SUV',p:'$1,500/day',i:'2023/01/Range-Rover-Sport-Autobiography-SUV-Car-Hire-Sydney-01.jpg'},
+    {n:'Porsche Boxster',t:'Convertible',p:'$1,200/day',i:'2022/02/Porsche-Boxter-Hire-Sydney-01.jpg'},
+    {n:'Range Rover Sport Dundas',t:'SUV',p:'$1,200/day',i:'2023/03/Range-Rover-Sport-SUV-Car-Hire-Dundass-01.jpg'},
+    {n:'Range Rover Sport Chatswood',t:'SUV',p:'$1,200/day',i:'2024/01/Range-Rover-Sport-Car-Hire-Chatswood-01.jpg'},
+    {n:'Range Rover Sport Preston',t:'SUV',p:'$1,200/day',i:'2024/05/Range-Rover-Sport-Car-Hire-Preston-01.jpg'},
+    {n:'Audi A8L',t:'Luxury',p:'$1,200/day',i:'2025/12/Audi-A8L-Luxury-Car-Hire-Parramatta-01.jpg'},
+    {n:'Porsche Cayenne',t:'SUV',p:'$1,000/day',i:'2019/09/por4.jpg'},
+    {n:'Maserati Ghibli Grey',t:'Luxury',p:'$900/day',i:'2019/10/Maserati-Ghibli-2016-grey-2-n.jpg'},
+    {n:'Maserati Ghibli S',t:'Luxury',p:'$850/day',i:'2019/07/Maserati-Ghibli-S-01.jpg'},
+  ],
+  qld:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'McLaren 720S',t:'Supercar',p:'From $2,600/day',i:'2022/08/McLaren-720-Car-Hire-Melbourne-06.jpg'},
+    {n:'Lamborghini Urus',t:'SUV',p:'From $2,600/day',i:'2022/12/Lamborghini-Urus-SUV-Hire-Docklands-01.jpg'},
+    {n:'Ferrari 458 Italia',t:'Supercar',p:'From $2,600/day',i:'2019/10/Ferrari-458-Italia-2013-Red-1-N.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Mercedes G63',t:'SUV',p:'From $1,800/day',i:'2024/07/Mercedes-G63-SUV-Car-Hire-Docklands-01.jpg'},
+    {n:'Porsche 911 Carrera',t:'Sports',p:'From $2,200/day',i:'2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'From $1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2024/12/Range-Rover-Sport-SUV-Hire-Berwick-02.jpg'},
+    {n:'BMW M3',t:'Sports',p:'From $800/day',i:'2022/03/BMW-M3-Sportscar-Hire-Melbourne-01.jpg'},
+    {n:'Ford Mustang GT',t:'Sports',p:'From $600/day',i:'2021/06/Ford-Mustang-GT-Red-South-Melbourne-01.jpg'},
+    {n:'Maserati GranTurismo',t:'Sports',p:'From $1,000/day',i:'2021/12/Maserati-GranTurismo-Black-Hire-Melbourne-01.jpg'},
+    {n:'Corvette Stingray',t:'Sports',p:'From $1,800/day',i:'2022/09/Corvette-Stingray-Grey-Car-Hire-Melbourne-01.jpg'},
+    {n:'Porsche Cayenne',t:'SUV',p:'From $1,000/day',i:'2023/04/Porsche-Cayenne-Car-Hire-Port-Melbourne-06.jpg'},
+    {n:'Dodge Challenger',t:'Sports',p:'From $1,200/day',i:'2019/09/dodge-challenger-car-hire-melbourne-01.jpg'},
+    {n:'Ford Mustang Convertible',t:'Convertible',p:'From $800/day',i:'2021/05/Ford-Mustng-Convertible-Website-1.jpg'},
+  ],
+  wa:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'$2,600/day',i:'2021/05/Lamborghini-Huracan-Website-5.jpg'},
+    {n:'Porsche Taycan 4S',t:'Sports',p:'$1,800/day',i:'2022/04/Porsche-Taycan-Black-Car-Hire-Lathlain-01.jpg'},
+    {n:'Mercedes G63 Wagon',t:'SUV',p:'$1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Perth-01.jpg'},
+    {n:'Mercedes G63 East Perth',t:'SUV',p:'$1,800/day',i:'2022/11/Mercedes-G63-Car-Hire-East-Perth-01.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'$1,700/day',i:'2019/08/c3be528e-32fa-4888-9520-5b2bd222ecab-1.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2019/10/range-rover-sport-hire-melbourne-01.jpg'},
+    {n:'BMW M3',t:'Sports',p:'From $800/day',i:'2022/03/BMW-M3-Sportscar-Hire-Melbourne-01.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Porsche 911',t:'Sports',p:'From $2,200/day',i:'2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg'},
+    {n:'Maserati Ghibli',t:'Luxury',p:'From $600/day',i:'2019/10/Maserati-Ghibli-2016-grey-2-n.jpg'},
+  ],
+  sa:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Mercedes G Wagon',t:'SUV',p:'From $1,800/day',i:'2024/07/Mercedes-G63-SUV-Car-Hire-Docklands-01.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2024/12/Range-Rover-Sport-SUV-Hire-Berwick-02.jpg'},
+    {n:'McLaren 720S',t:'Supercar',p:'From $2,600/day',i:'2022/08/McLaren-720-Car-Hire-Melbourne-06.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'From $1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+    {n:'Porsche 911',t:'Sports',p:'From $2,200/day',i:'2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg'},
+  ],
+  nt:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes G Wagon',t:'SUV',p:'From $1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2019/10/range-rover-sport-hire-melbourne-01.jpg'},
+    {n:'BMW M3',t:'Sports',p:'From $800/day',i:'2022/03/BMW-M3-Sportscar-Hire-Melbourne-01.jpg'},
+    {n:'Porsche Cayenne',t:'SUV',p:'From $1,000/day',i:'2023/04/Porsche-Cayenne-Car-Hire-Port-Melbourne-06.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+  ],
+  tas:[
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Mercedes G Wagon',t:'SUV',p:'From $1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2024/12/Range-Rover-Sport-SUV-Hire-Berwick-02.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'From $1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+  ],
+  act:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Mercedes G Wagon',t:'SUV',p:'From $1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg'},
+    {n:'Range Rover Sport',t:'SUV',p:'From $800/day',i:'2019/10/range-rover-sport-hire-melbourne-01.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'From $1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+    {n:'Porsche 911',t:'Sports',p:'From $2,200/day',i:'2022/07/Porsche-911-Carrera-Hire-Melbourne-01.jpg'},
+  ],
+  nz:[
+    {n:'Lamborghini Huracán',t:'Supercar',p:'From $2,600/day',i:'2021/06/Lamborghini-Huracan-white-Website-2.jpg'},
+    {n:'Ferrari 488',t:'Supercar',p:'From $2,600/day',i:'2019/08/Ferrari-488-Supercar-Hire-Melbourne-01.jpg'},
+    {n:'Rolls-Royce Ghost',t:'Luxury',p:'From $3,000/day',i:'2022/09/Roll-Royce-Car-Hire-Melbourne-01.jpg'},
+    {n:'McLaren 720S',t:'Supercar',p:'From $2,600/day',i:'2022/08/McLaren-720-Car-Hire-Melbourne-06.jpg'},
+    {n:'Mercedes G Wagon',t:'SUV',p:'From $1,800/day',i:'2022/08/Mercedes-G63-Car-Hire-Melbourne-02.jpg'},
+    {n:'Bentley Continental',t:'Luxury',p:'From $1,600/day',i:'2021/04/Bentley-Continental-White-Website-1.jpg'},
+    {n:'Audi R8',t:'Supercar',p:'From $1,700/day',i:'2021/11/Audi-R8-Hire-Melbourne-01.jpg'},
+  ]
+};
+
+const stateNames={vic:'Victoria',nsw:'New South Wales',qld:'Queensland',wa:'Western Australia',sa:'South Australia',nt:'Northern Territory',tas:'Tasmania',act:'ACT',nz:'New Zealand'};
+const stateKeys=Object.keys(stateNames);
+
+// category → type filter mapping
+const catMap={supercars:'Supercar',suv:'SUV',sports:'Sports',luxury:'Luxury',convertible:'Convertible',coupe:'Coupe'};
+const catPageState={supercars:'vic',suv:'vic',sports:'vic',luxury:'vic',convertible:'vic',coupe:'vic'};
+
+const catGridIds={supercars:'sc',suv:'suv',sports:'sp',luxury:'lx',convertible:'cv',coupe:'co'};
+
+function buildCatPage(cat){
+  const type=catMap[cat];
+  const prefix=catGridIds[cat];
+  const tabsEl=document.getElementById(prefix+'-tabs');
+  const gridEl=document.getElementById(prefix+'-grid');
+  if(!tabsEl||!gridEl)return;
+  const statesWithCars=stateKeys.filter(s=>(allCars[s]||[]).some(c=>c.t===type));
+  if(!catPageState[cat]||!statesWithCars.includes(catPageState[cat])) catPageState[cat]=statesWithCars[0]||'vic';
+  tabsEl.innerHTML=statesWithCars.map(s=>`
+    <button class="stab${catPageState[cat]===s?' active':''}" onclick="setCatState('${cat}','${s}',this)">${stateNames[s]}</button>
+  `).join('');
+  renderCatGrid(cat,type,gridEl);
+}
+
+function setCatState(cat,state,el){
+  catPageState[cat]=state;
+  el.closest('.state-tabs').querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const prefix=catGridIds[cat];
+  const gridEl=document.getElementById(prefix+'-grid');
+  renderCatGrid(cat,catMap[cat],gridEl);
+}
+
+function renderCatGrid(cat,type,gridEl){
+  const state=catPageState[cat];
+  const cars=(allCars[state]||[]).filter(c=>c.t===type);
+  if(!cars.length){gridEl.innerHTML='<div class="no-cars">No '+type+' vehicles listed for '+stateNames[state]+' yet. Call us — we may have options available.</div>';return;}
+  gridEl.innerHTML=cars.map(c=>`
+    <div class="cc">
+      <img src="${BASE}${c.i}" alt="${c.n}" loading="lazy" onerror="this.closest('.cc').style.display='none'">
+      <div class="ci"><div class="ct">${c.t}</div><div class="cn">${c.n}</div><div class="cp">${c.p}</div></div>
+    </div>`).join('');
+}
+
+function toggleNav(){
+  const nav=document.getElementById('navLinks');
+  const btn=document.getElementById('hamburgerBtn');
+  nav.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+// ── PAGE ROUTING ──
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(!pg)return;
+  pg.classList.add('active');
+  document.querySelectorAll('.nl-btn').forEach(b=>b.classList.remove('active'));
+  const btn=Array.from(document.querySelectorAll('.nl-btn')).find(b=>b.getAttribute('onclick')===`showPage('${name}')`);
+  if(btn)btn.classList.add('active');
+  // close mobile nav
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  window.scrollTo({top:0,behavior:'instant'});
+  if(['supercars','suv','sports','luxury','convertible','coupe'].includes(name)) buildCatPage(name);
+}
+
+showPage('home');
+</script>
+
+<!-- ══════════════════════════════════════════
+     GLOBAL FOOTER (shown on all pages via JS)
+     Contact page lives here too
+══════════════════════════════════════════ -->
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="hero" style="min-height:45vh;padding-bottom:3rem">
+    <div class="hero-bg" style="background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2024/07/Mercedes-G63-SUV-Car-Hire-Docklands-01.jpg')"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Get in Touch</span>
+      <h1>Ready to <em>Drive?</em></h1>
+      <p class="hero-sub">Call us, email us or book online. We're available 7 days a week.</p>
+    </div>
+  </div>
+
+  <section style="padding:4rem 4vw;background:var(--darker)">
+    <button class="back-btn" onclick="showPage('home')" style="margin-bottom:2rem">← Back to Home</button>
+
+    <!-- Contact strip -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;border:1px solid var(--rule);margin-bottom:4rem">
+      <div style="padding:2.5rem 2rem;border-right:1px solid var(--rule)">
+        <div class="sec-lbl">Phone</div>
+        <a href="tel:0414000111" style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--white);text-decoration:none;display:block;margin-top:.5rem">0414 000 111</a>
+        <p style="font-size:.75rem;color:var(--grey);margin-top:.5rem">Available 7 days a week</p>
+      </div>
+      <div style="padding:2.5rem 2rem;border-right:1px solid var(--rule)">
+        <div class="sec-lbl">Email</div>
+        <a href="mailto:info@prestige.rentals" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--white);text-decoration:none;display:block;margin-top:.5rem">info@prestige.rentals</a>
+        <p style="font-size:.75rem;color:var(--grey);margin-top:.5rem">We reply within a few hours</p>
+      </div>
+      <div style="padding:2.5rem 2rem;border-right:1px solid var(--rule)">
+        <div class="sec-lbl">Book Online</div>
+        <a href="https://booking.prestige-rentals.com.au/" target="_blank" class="btn-w" style="margin-top:1rem;display:inline-block">Book Now</a>
+        <p style="font-size:.75rem;color:var(--grey);margin-top:.75rem">Secure your booking online</p>
+      </div>
+      <div style="padding:2.5rem 2rem">
+        <div class="sec-lbl">WhatsApp</div>
+        <a href="https://api.whatsapp.com/send/?phone=610414000111" target="_blank" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--white);text-decoration:none;display:block;margin-top:.5rem">+61 414 000 111</a>
+        <p style="font-size:.75rem;color:var(--grey);margin-top:.5rem">Message us on WhatsApp</p>
+      </div>
+    </div>
+
+    <!-- Social links -->
+    <div class="sec-lbl" style="margin-bottom:1rem">Follow Us</div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:4rem">
+      <a class="soc" href="https://www.facebook.com/prestigerentalsaustralia/" target="_blank" style="width:auto;padding:0 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;height:38px">Facebook</a>
+      <a class="soc" href="https://www.instagram.com/prestige.rentals/" target="_blank" style="width:auto;padding:0 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;height:38px">Instagram</a>
+      <a class="soc" href="https://www.tiktok.com/@prestige.rentals" target="_blank" style="width:auto;padding:0 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;height:38px">TikTok</a>
+      <a class="soc" href="https://twitter.com/PrestigeRentalz" target="_blank" style="width:auto;padding:0 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;height:38px">Twitter / X</a>
+      <a class="soc" href="https://www.youtube.com/channel/UCCdyCZE3wj2MogR08ScubDQ" target="_blank" style="width:auto;padding:0 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;height:38px">YouTube</a>
+    </div>
+
+    <!-- Pickup locations -->
+    <div class="sec-lbl" style="margin-bottom:1.2rem">50+ Pickup & Delivery Locations</div>
+    <h2 style="margin-bottom:2rem">We Come to You</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2.5rem;margin-bottom:4rem">
+      <div class="lgroup"><h4>Victoria</h4><ul>
+        <li>Melbourne CBD</li><li>Melbourne Airport</li><li>Docklands</li><li>Port Melbourne</li>
+        <li>Southbank</li><li>Essendon</li><li>Frankston</li><li>Dandenong</li>
+        <li>Narre Warren</li><li>Greenvale</li><li>Mooroolbark</li><li>Plenty</li>
+        <li>Moonee Ponds</li><li>Newport</li><li>Geelong & more</li>
+      </ul></div>
+      <div class="lgroup"><h4>New South Wales</h4><ul>
+        <li>Sydney CBD</li><li>Sydney Airport</li><li>Mascot</li><li>Campsie</li>
+        <li>Chatswood</li><li>Neutral Bay</li><li>Parramatta</li><li>Quakers Hill</li>
+        <li>Rose Bay</li><li>Wahroonga</li><li>Wollongong</li><li>Newcastle</li>
+        <li>West Pymble</li><li>Bankstown</li>
+      </ul></div>
+      <div class="lgroup"><h4>Queensland</h4><ul>
+        <li>Brisbane CBD</li><li>Brisbane Airport</li><li>Gold Coast</li>
+        <li>Surfers Paradise</li><li>Sunshine Coast</li><li>Noosa Heads</li>
+        <li>Byron Bay</li><li>Mackay</li><li>Albion</li>
+      </ul></div>
+      <div class="lgroup"><h4>Western Australia</h4><ul>
+        <li>Perth CBD</li><li>Perth Airport</li><li>East Perth</li>
+        <li>Lathlain</li><li>Sorrento</li><li>Greenfield</li>
+        <li>Joondanna</li><li>Aubin Grove</li>
+      </ul></div>
+      <div class="lgroup"><h4>South Australia</h4><ul>
+        <li>Adelaide CBD</li><li>Port Lincoln</li>
+      </ul></div>
+      <div class="lgroup"><h4>Other Regions</h4><ul>
+        <li>Darwin, NT</li><li>Hobart, TAS</li><li>Canberra, ACT</li>
+        <li>New Zealand</li><li>Indonesia</li>
+      </ul></div>
+    </div>
+
+    <!-- Terms summary -->
+    <div style="border:1px solid var(--rule);padding:2rem;max-width:700px">
+      <div class="sec-lbl" style="margin-bottom:1rem">Rental Conditions</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem">
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ Full Australian or international licence required</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ GST & insurance included in all prices</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ Security bond paid on arrival, refunded in 5–7 days</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ Full payment required to secure booking</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ Cancellations are non-refundable</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0;border-bottom:1px solid var(--rule)">✓ Save 30% weekly · 40% monthly hire</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0">✓ Delivery from $150 each way</p>
+        <p style="font-size:.75rem;color:var(--grey);padding:.5rem 0">✓ COVID credit available</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY PRESTIGE RENTALS — Stats ── -->
+  <div style="background:var(--black);padding:5rem 4vw;border-top:1px solid var(--rule)">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div style="font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--grey);margin-bottom:.8rem">Why Prestige Rentals</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300">Australia's Standard in Luxury</div>
+    </div>
+    <div style="max-width:680px;margin:0 auto;border:1px solid var(--rule)">
+      <div style="padding:3.5rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;line-height:1;color:var(--white)">500+</div>
+        <div style="font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Luxury Experiences Delivered</div>
+      </div>
+      <div style="padding:3.5rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;line-height:1;color:var(--white)">Australia</div>
+        <div style="font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Wide Coverage</div>
+      </div>
+      <div style="padding:3.5rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;line-height:1;color:var(--white)">24/7</div>
+        <div style="font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Concierge Service</div>
+      </div>
+      <div style="padding:3.5rem 2rem;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4.5rem;font-weight:300;line-height:1;color:var(--white)">Premium</div>
+        <div style="font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Verified Fleet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLIENT TESTIMONIALS ── -->
+  <div style="background:var(--black);padding:5rem 4vw;border-top:1px solid var(--rule)">
+    <div style="text-align:center;margin-bottom:3.5rem">
+      <div style="font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--grey);margin-bottom:.8rem">Client Testimonials</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300">What Our Clients Say</div>
+    </div>
+    <div style="max-width:680px;margin:0 auto">
+
+      <div style="border:1px solid var(--rule);padding:2.5rem;margin-bottom:1px">
+        <div style="font-size:.9rem;color:var(--light);letter-spacing:.2em;margin-bottom:1.2rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;line-height:1.8;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"The SF90 was absolutely breathtaking. Prestige Rentals made every detail seamless — from pickup to return. A truly world-class experience."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">M. Thompson</div>
+          <div style="font-size:.65rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Sydney · Anniversary Weekend</div>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--rule);border-top:none;padding:2.5rem;margin-bottom:1px">
+        <div style="font-size:.9rem;color:var(--light);letter-spacing:.2em;margin-bottom:1.2rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;line-height:1.8;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"We hired the Rolls-Royce Ghost for our wedding day. The team went above and beyond — they delivered everything they promised, and more."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">S. & J. Mitchell</div>
+          <div style="font-size:.65rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Gold Coast · Wedding</div>
+        </div>
+      </div>
+
+      <div style="border:1px solid var(--rule);border-top:none;padding:2.5rem">
+        <div style="font-size:.9rem;color:var(--light);letter-spacing:.2em;margin-bottom:1.2rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:300;line-height:1.8;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"A world-class concierge company that truly understands what luxury means. The Rolls-Royce Phantom was immaculate. I will not use anyone else."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">D. Williams</div>
+          <div style="font-size:.65rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Perth · VIP Transfer</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ── FOOTER ── -->
+  <footer style="display:block;padding:0;background:var(--black)">
+    <div style="padding:4rem 4vw;border-top:1px solid var(--rule)">
+
+      <!-- Brand header -->
+      <div style="margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:.32em;text-transform:uppercase;color:var(--white);margin-bottom:.4rem">Prestige Rentals</div>
+        <div style="font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey)">Luxury Without Limits</div>
+        <p style="font-size:.73rem;color:var(--grey);line-height:1.8;max-width:340px;margin-top:1rem">Australia's Premier Collection of Supercars, Superyachts & Private Aviation.</p>
+      </div>
+
+      <!-- Footer columns -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2.5rem;margin-bottom:3rem">
+        <div>
+          <div style="font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Fleet</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+            <li><button onclick="showPage('supercars')" class="flink">Supercars</button></li>
+            <li><button onclick="showPage('suv')" class="flink">Luxury SUVs & Sedans</button></li>
+            <li><button onclick="showPage('yachts')" class="flink">Yachts & Superyachts</button></li>
+            <li><button onclick="showPage('aircraft')" class="flink">Private Aviation</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Experiences</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+            <li><button onclick="showPage('services')" class="flink">Wedding Experiences</button></li>
+            <li><button onclick="showPage('services')" class="flink">Corporate Events</button></li>
+            <li><button onclick="showPage('services')" class="flink">Luxury Weekends</button></li>
+            <li><button onclick="showPage('services')" class="flink">VIP Transfers</button></li>
+            <li><button onclick="showPage('services')" class="flink">Special Occasions</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Contact</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.6rem">
+            <li><a href="mailto:info@prestige.rentals" class="flink-a">info@prestige.rentals</a></li>
+            <li><a href="tel:0414000111" class="flink-a">+61 414 000 111</a></li>
+            <li style="margin-top:.5rem;display:flex;gap:1rem">
+              <a href="https://api.whatsapp.com/send/?phone=610414000111" target="_blank" style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none">WhatsApp</a>
+              <a href="https://www.instagram.com/prestige.rentals/" target="_blank" style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none">Instagram</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright bar -->
+    <div style="padding:1.4rem 4vw;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;font-size:.6rem;color:var(--grey)">
+      <span>© 2026 Prestige Rentals</span>
+      <span>Australia Wide · 24/7 Concierge</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ── BOTTOM SECTION (always visible) ── -->
+<div id="site-bottom">
+
+  <!-- WHY PRESTIGE — Stats -->
+  <div class="shared-stats" style="background:var(--black);padding:5rem 4vw;border-top:1px solid var(--rule)">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div style="font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--grey);margin-bottom:.8rem">Why Prestige Rentals</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:300;line-height:1.15">Australia's Standard in Luxury</div>
+    </div>
+    <div style="max-width:640px;margin:0 auto;border:1px solid var(--rule)">
+      <div style="padding:3rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;line-height:1">500+</div>
+        <div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Luxury Experiences</div>
+      </div>
+      <div style="padding:3rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;line-height:1">Australia</div>
+        <div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Wide Coverage</div>
+      </div>
+      <div style="padding:3rem 2rem;text-align:center;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;line-height:1">24/7</div>
+        <div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Concierge Service</div>
+      </div>
+      <div style="padding:3rem 2rem;text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:300;line-height:1">Premium</div>
+        <div style="font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);margin-top:.5rem">Verified Fleet</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT TESTIMONIALS -->
+  <div style="background:var(--black);padding:5rem 4vw;border-top:1px solid var(--rule)">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div style="font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--grey);margin-bottom:.8rem">Client Testimonials</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,5vw,3.2rem);font-weight:300">What Our Clients Say</div>
+    </div>
+    <div style="max-width:640px;margin:0 auto">
+      <div style="border:1px solid var(--rule);padding:2.5rem 2rem;margin-bottom:1px">
+        <div style="letter-spacing:.2em;color:var(--light);margin-bottom:1.2rem;font-size:.85rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;line-height:1.85;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"The SF90 was absolutely breathtaking. Prestige Rentals made every detail seamless — from pickup to return. A truly world-class experience."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">M. Thompson</div>
+          <div style="font-size:.62rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Sydney · Anniversary Weekend</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--rule);border-top:none;padding:2.5rem 2rem;margin-bottom:1px">
+        <div style="letter-spacing:.2em;color:var(--light);margin-bottom:1.2rem;font-size:.85rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;line-height:1.85;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"We hired the Rolls-Royce Ghost for our wedding day. The team went above and beyond — they delivered everything they promised, and more."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">S. & J. Mitchell</div>
+          <div style="font-size:.62rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Gold Coast · Wedding</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--rule);border-top:none;padding:2.5rem 2rem">
+        <div style="letter-spacing:.2em;color:var(--light);margin-bottom:1.2rem;font-size:.85rem">★ ★ ★ ★ ★</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:300;line-height:1.85;color:var(--silver);font-style:italic;margin-bottom:1.8rem">"A world-class concierge company that truly understands what luxury means. The Rolls-Royce Phantom was immaculate. I will not use anyone else."</p>
+        <div style="border-top:1px solid var(--rule);padding-top:1rem">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white)">D. Williams</div>
+          <div style="font-size:.62rem;letter-spacing:.1em;color:var(--grey);margin-top:.2rem">Perth · VIP Transfer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUR NEXT EXPERIENCE CTA -->
+  <div style="position:relative;overflow:hidden;padding:7rem 4vw;text-align:center">
+    <div style="position:absolute;inset:0;background-image:url('https://prestige-rentals.com.au/wp-content/uploads/2022/08/Mercedes-G63-Car-Hire-Melbourne-05.jpg');background-size:cover;background-position:center;filter:brightness(.1) grayscale(100%)"></div>
+    <div style="position:relative;z-index:1;max-width:560px;margin:0 auto">
+      <div style="font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--grey);margin-bottom:1.5rem">Begin Your Experience</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,7vw,4.5rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem">Your Next Experience<br><em style="color:var(--silver)">Starts Here</em></div>
+      <p style="font-size:.82rem;color:var(--light);margin-bottom:3rem;line-height:1.8">Allow our concierge team to curate a personalised luxury experience tailored exclusively for you.</p>
+      <div style="display:flex;flex-direction:column;gap:.75rem;align-items:stretch;max-width:360px;margin:0 auto 3rem">
+        <a href="tel:0414000111" style="display:block;padding:1.1rem 1.5rem;border:1px solid rgba(255,255,255,.3);font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--white);text-decoration:none;text-align:center;transition:background .2s">Request Concierge Service</a>
+        <a href="https://api.whatsapp.com/send/?phone=610414000111" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1.1rem 1.5rem;background:#25D366;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-decoration:none;font-weight:500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.552 4.103 1.512 5.829L.057 23.03a.75.75 0 0 0 .92.92l5.255-1.443A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.74 9.74 0 0 1-4.96-1.355l-.356-.212-3.685 1.013 1.034-3.574-.232-.368A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          WhatsApp Concierge
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:360px;margin:0 auto 1.5rem">
+        <div>
+          <div style="font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:.4rem">Email</div>
+          <a href="mailto:info@prestige.rentals" style="font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--white);text-decoration:none">info@prestige.rentals</a>
+        </div>
+        <div>
+          <div style="font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:.4rem">Phone</div>
+          <a href="tel:0414000111" style="font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--white);text-decoration:none">+61 414 000 111</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.52rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:.4rem">Instagram</div>
+        <a href="https://www.instagram.com/prestige.rentals/" target="_blank" style="font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--white);text-decoration:none">@prestigerentals</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="display:block;background:var(--black);padding:0">
+    <div style="padding:4rem 4vw 3rem;border-top:1px solid var(--rule)">
+      <div style="margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--rule)">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;color:var(--white);margin-bottom:.3rem">Prestige Rentals</div>
+        <div style="font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--grey);margin-bottom:1rem">Luxury Without Limits</div>
+        <p style="font-size:.72rem;color:var(--grey);line-height:1.8;max-width:300px">Australia's Premier Collection of Supercars, Superyachts & Private Aviation.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2.5rem;margin-bottom:3rem">
+        <div>
+          <div style="font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Fleet</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+            <li><button onclick="showPage('supercars')" class="flink">Supercars</button></li>
+            <li><button onclick="showPage('suv')" class="flink">Luxury SUVs & Sedans</button></li>
+            <li><button onclick="showPage('yachts')" class="flink">Yachts & Superyachts</button></li>
+            <li><button onclick="showPage('aircraft')" class="flink">Private Aviation</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Experiences</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+            <li><button onclick="showPage('services')" class="flink">Wedding Experiences</button></li>
+            <li><button onclick="showPage('services')" class="flink">Corporate Events</button></li>
+            <li><button onclick="showPage('services')" class="flink">Luxury Weekends</button></li>
+            <li><button onclick="showPage('services')" class="flink">VIP Transfers</button></li>
+            <li><button onclick="showPage('services')" class="flink">Special Occasions</button></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;color:var(--silver);margin-bottom:1rem">Contact</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem">
+            <li><a href="mailto:info@prestige.rentals" class="flink-a">info@prestige.rentals</a></li>
+            <li><a href="tel:0414000111" class="flink-a">+61 414 000 111</a></li>
+            <li style="margin-top:.3rem;display:flex;gap:1.2rem">
+              <a href="https://api.whatsapp.com/send/?phone=610414000111" target="_blank" style="font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#555'">WhatsApp</a>
+              <a href="https://www.instagram.com/prestige.rentals/" target="_blank" style="font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .2s" onmouseover="this.style.color='#f0f0f0'" onmouseout="this.style.color='#555'">Instagram</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="padding:1.2rem 4vw;border-top:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.58rem;color:var(--grey)">
+      <span>© 2026 Prestige Rentals</span>
+      <span>Australia Wide · 24/7 Concierge</span>
+    </div>
+  </footer>
+</div>
+
+<style>
+.flink{background:none;border:none;color:var(--grey);font-size:.78rem;cursor:pointer;font-family:'Cormorant Garamond',serif;font-weight:300;text-align:left;padding:0;transition:color .2s;display:block;line-height:1.5}
+.flink:hover{color:var(--white)}
+.flink-a{color:var(--grey);font-size:.78rem;font-family:'Cormorant Garamond',serif;font-weight:300;text-decoration:none;transition:color .2s;display:block;line-height:1.5}
+.flink-a:hover{color:var(--white)}
+</style>
+
+</body>
+</html>
